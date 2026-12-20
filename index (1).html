@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 58px;
+    overflow: hidden;
+    background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  button {
+    appearance: none;
+    border: 1px solid #777;
+    border-radius: 999px;
+    height: 42px;
+    min-width: 148px;
+    padding: 0 20px;
+    color: #171717;
+    background: linear-gradient(180deg, #ffffff 0%, #d8d8d8 38%, #a9a9a9 58%, #eeeeee 100%);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.95), 0 2px 5px rgba(0,0,0,.18);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+  }
+  button:active { transform: translateY(1px); }
+  audio { display: none; }
+</style>
+</head>
+<body>
+  <audio id="music" preload="none">
+    <source src="https://goguicdv123qzza4dqg5n.onflat.page/Ed%20Sheeran%20-%20Photograph%20(Official%20Music%20Video).mp3" type="audio/mpeg">
+  </audio>
+  <button id="toggle" type="button" aria-label="Reproducir música">▶&nbsp; ESCUCHAR</button>
+<script>
+  const audio = document.getElementById('music');
+  const button = document.getElementById('toggle');
+
+  button.addEventListener('click', async () => {
+    if (audio.paused) {
+      try {
+        await audio.play();
+        button.textContent = 'Ⅱ  PAUSAR';
+        button.setAttribute('aria-label', 'Pausar música');
+      } catch (error) {
+        button.textContent = 'NO DISPONIBLE';
+        console.error('No se pudo reproducir el audio:', error);
+      }
+    } else {
+      audio.pause();
+      button.textContent = '▶  ESCUCHAR';
+      button.setAttribute('aria-label', 'Reproducir música');
+    }
+  });
+
+  audio.addEventListener('ended', () => {
+    button.textContent = '▶  ESCUCHAR';
+    button.setAttribute('aria-label', 'Reproducir música');
+  });
+</script>
+</body>
+</html>
